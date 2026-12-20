@@ -116,7 +116,15 @@
       "details": "Details"
     }
   },
-  "MediaServerEntity": {
+  "MediaServer": {
+    "continueWatching": {
+      "empty": "Nothing to continue watching"
+    },
+    "favorite": {
+      "empty": "No favorites yet",
+      "movies": "Favorite Movies",
+      "series": "Favorite Series"
+    },
     "ItemInformationDialog": {
       "premiereDate": "Premiered: ",
       "watched": "Watched: ",
@@ -152,12 +160,26 @@
     "detail": "Details",
     "embedded": "Embedded",
     "external": "External",
+    "library": {
+      "empty": "No libraries"
+    },
+    "loadFailed": "Failed to load: {message}",
     "loadMore": "Load More",
+    "loading": "Loading…",
     "noItems": "No Items, use Search Input or Load More Button to Load",
+    "noServers": "No media servers enabled",
+    "refresh": "Refresh this server",
     "searchPlaceholder": "Search term",
     "serverFilter": {
       "all": "All Servers"
     },
+    "tab": {
+      "continue-watching": "Continue Watching",
+      "favorite": "Favorites",
+      "library": "Libraries",
+      "search-entity": "@:common.search"
+    },
+    "unsupported": "This server does not support this view (Emby / Jellyfin need a userId in the server settings)",
     "versions": "{count} version(s)"
   },
   "MyCollection": {
@@ -563,12 +585,14 @@
   },
   "SearchResultSnapshot": {
     "EditNameDialog": {
+      "filter": "Snapshot Filter",
+      "filterHint": "Leave empty to open the snapshot without a filter; filters in the URL take precedence",
       "snapshotName": "Snapshot Name",
-      "title": "Rename Search Snapshot"
+      "title": "Edit Search Snapshot"
     },
     "table": {
       "action": {
-        "editTitle": "Edit Title",
+        "editTitle": "Edit Snapshot",
         "view": "View"
       },
       "filterLabel": "Filter by snapshot name",
@@ -751,7 +775,10 @@
         "tags": "Tags only"
       },
       "quickSiteFilter": "Quick Site Filter In Search Page",
+      "reuseSearchTab": "Reuse the same tab for search results",
+      "reuseSearchTabMessage": "When a search is triggered from webpages, context menus or the omnibox, reuse the already opened search tab instead of opening a new one each time. Only affects externally triggered searches; an existing tab on another page will be navigated to the search results.",
       "saveLastSearchFilter": "Save last used search filter",
+      "saveLastSearchFilterMessage": "Only filters you type manually or generate with the advanced filter dialog are remembered; filters restored from the URL or a search snapshot do not overwrite it.",
       "searchPlanLabel": "Search Plan",
       "showHotRecommendations": "Show hot recommendations button in the search box",
       "siteQueueConcurrency": "Request Queue Concurrency",
@@ -943,7 +970,8 @@
   },
   "SetMediaServer": {
     "Editor": {
-      "authInfo": "Authentication Info"
+      "authInfo": "Authentication Info",
+      "sortIndexTip": "Higher values come first; used to order Continue Watching, Favorites and Libraries"
     },
     "Index": {
       "refreshStatus": "Refresh Status",
@@ -1094,8 +1122,11 @@
       "groups": "Site Groups",
       "isOffline": "Offline",
       "name": "Site Name",
+      "noUserInfo": "This site does not support user information fetching; search only",
       "open": "Open",
       "showMessageCount": "Show Notice",
+      "siteDead": "This site is marked as dead; user information is unavailable",
+      "siteOffline": "This site is marked as offline",
       "siteTypePrivate": "Private site",
       "siteTypePublic": "Public site",
       "tags": "Tags",
@@ -1520,7 +1551,7 @@
     "Overview": {
       "DownloadHistory": "Download History",
       "KeepUploadTask": "Reseed Task",
-      "MediaServerEntity": "Media Library",
+      "MediaServer": "Media Center",
       "MyClient": "My BtClient",
       "MyCollection": "Collection",
       "MyData": "My Data",
@@ -1564,6 +1595,7 @@
   },
   "userInfo": {
     "alwaysPickLastUserInfo": "",
+    "keepLastUserInfoOnFailure": "When refreshing user data fails, fall back to the most recent successful values",
     "autoExtendCookies": {
       "enabled": "Enable auto-extend cookies period?",
       "extensionDuration": "Extension duration",

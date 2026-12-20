@@ -51,6 +51,8 @@ export const siteMetadata: ISiteMetadata = {
   ...SchemaMetadata,
 
   version: 1,
+  lang: "fr-FR",
+
   id: "generationfree",
   name: "Generation-Free",
   aka: ["GF-FREE", "GF"],
@@ -163,7 +165,7 @@ export default class GenerationFree extends Unit3D {
     checkLogin: boolean = true,
   ): Promise<AxiosResponse<T>> {
     axiosConfig.headers = {
-      ...(axiosConfig.headers ?? {}),
+      ...axiosConfig.headers,
       Authorization: `Bearer ${this.userConfig.inputSetting!.token ?? ""}`,
       Accept: "application/json",
     };

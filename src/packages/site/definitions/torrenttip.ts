@@ -36,14 +36,17 @@ function fixMagnet(href: string): string {
 
 export const siteMetadata: ISiteMetadata = {
   version: 1,
+  lang: "ko-KR",
   id: "torrenttip",
   name: "Torrenttip",
   description: "Torrenttip（토렌트팁）是韩国公共 BT 索引站，收录韩国影视、综艺、音乐等资源",
   tags: ["综合"],
 
   type: "public",
-  urls: ["https://torrenttip253.top/"],
+  urls: ["https://torrenttip256.top/"],
   legacyUrls: [
+    "https://torrenttip254.top/",
+    "https://torrenttip255.top/",
     "https://torrenttip232.top/",
     "https://torrenttip233.top/",
     "https://torrenttip234.top/",

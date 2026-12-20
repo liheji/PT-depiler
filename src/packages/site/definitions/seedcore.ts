@@ -37,6 +37,8 @@ export const siteMetadata: ISiteMetadata = {
   ...SchemaMetadata,
 
   version: 1,
+  lang: "ro-RO",
+
   id: "seedcore",
   name: "SeedCore",
   aka: ["ROT", "Rotorrent"],
@@ -120,7 +122,7 @@ export default class SeedCore extends Unit3D {
         throw new NoUserInputError("API Key");
       }
       axiosConfig.headers = {
-        ...(axiosConfig.headers ?? {}),
+        ...axiosConfig.headers,
         Authorization: `Bearer ${token}`,
         Accept: "application/json",
       };

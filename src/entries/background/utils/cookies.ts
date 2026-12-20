@@ -1,6 +1,6 @@
 import { add, differenceInDays } from "date-fns";
 
-import { extStorage } from "@/storage.ts";
+import { getExtStorage } from "./storage.ts";
 import { onMessage, sendMessage } from "@/messages.ts";
 
 /**
@@ -90,11 +90,11 @@ export async function setCookie(cookie: chrome.cookies.SetDetails, force: boolea
   if (allowSet) {
     try {
       await chrome.cookies.set(new_cookie);
-    } catch (error) {
+    } catch {
       sendMessage("logger", {
         msg: `Failed to set cookie ${cookie.name} for url ${new_cookie.url}`,
         level: "error",
-      }).catch();
+      }).catch(() => {});
     }
   }
 }
@@ -125,7 +125,7 @@ onMessage("removeCookie", async ({ data }) => {
  */
 export async function checkAndExtendCookies(url: string) {
   try {
-    const config = (await extStorage.getItem("config"))?.autoExtendCookies ?? { enabled: false };
+    const config = (await getExtStorage("config"))?.autoExtendCookies ?? { enabled: false };
 
     if (!config.enabled) {
       return;
@@ -168,14 +168,16 @@ export async function checkAndExtendCookies(url: string) {
           // 使用force=true强制设置cookie，即使原cookie未过期
           await setCookie(cookieDetails, true);
         }
-      } catch (error) {
+      } catch {
         // 静默处理单个cookie的错误，继续处理其他cookies
-        sendMessage("logger", { msg: `Failed to extend cookie ${cookie.name} for url ${url}`, level: "debug" }).catch();
+        sendMessage("logger", { msg: `Failed to extend cookie ${cookie.name} for url ${url}`, level: "debug" }).catch(
+          () => {},
+        );
       }
     }
-  } catch (error) {
+  } catch {
     // 静默处理整体错误，不影响调用方
-    sendMessage("logger", { msg: `Failed to check and extend cookies for url ${url}`, level: "debug" }).catch();
+    sendMessage("logger", { msg: `Failed to check and extend cookies for url ${url}`, level: "debug" }).catch(() => {});
   }
 }
 

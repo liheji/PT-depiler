@@ -42,6 +42,7 @@ const categoryMap: Record<number, string> = {
 export const siteMetadata: ISiteMetadata = {
   id: "fappaizuri",
   version: 1,
+  lang: "en-US",
   name: "Fappaizuri",
   description: "Fappaizuri is a Private Torrent Tracker for HENTAI / JAV",
   tags: ["成人", "xxx"],
@@ -243,7 +244,7 @@ export default class Fappaizuri extends PrivateSite {
 
       flushUserInfo = {
         ...flushUserInfo,
-        ...(this.getFieldsData(userDetailDocument, this.metadata.userInfo?.selectors!, [
+        ...(this.getFieldsData(userDetailDocument, this.metadata.userInfo!.selectors!, [
           "name",
           "uploaded",
           "downloaded",
@@ -273,7 +274,7 @@ export default class Fappaizuri extends PrivateSite {
         url: downloadLink,
         responseType: "document",
       });
-      return this.getFieldData(detailDocument, this.metadata.search?.selectors?.link!);
+      return this.getFieldData(detailDocument, this.metadata.search!.selectors!.link!);
     }
 
     return downloadLink;

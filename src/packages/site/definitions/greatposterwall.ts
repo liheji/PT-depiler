@@ -77,6 +77,8 @@ export const siteMetadata: ISiteMetadata = {
   ...SchemaMetadata,
 
   version: 2,
+  lang: "zh-CN",
+
   id: "greatposterwall",
   name: "GreatPosterWall",
   aka: ["海豹", "GPW"],
@@ -405,6 +407,6 @@ export default class GreatPosterWall extends GazelleJSONAPI {
       true,
     );
 
-    return this.getFieldData(document, this.metadata.userInfo?.selectors?.trueDownloaded!) || 0;
+    return this.getFieldData(document, this.metadata.userInfo?.selectors?.trueDownloaded ?? {}) || 0;
   }
 }

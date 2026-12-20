@@ -54,9 +54,10 @@ const getLevelIdFromClass = (userClass: number): number => levelIdFromClass[user
 
 export const siteMetadata: ISiteMetadata = {
   version: 2,
+  lang: "zh-CN",
   id: "sunnypt",
   name: "Sunny",
-  aka: ["SunnyPT", "阳光"],
+  aka: ["SunnyPT", "阳光", "SPT"],
   description: "The Ultimate File Sharing Experience",
   tags: ["影视", "综合"],
   timezoneOffset: "+0800",
@@ -323,7 +324,7 @@ export default class SunnyPT extends PrivateSite {
     axiosConfig.baseURL ??= this.apiBaseUrl;
     axiosConfig.responseType ??= "json";
     axiosConfig.headers = {
-      ...(axiosConfig.headers ?? {}),
+      ...axiosConfig.headers,
       "X-API-Key": this.userConfig.inputSetting?.apiKey ?? "",
     };
     return super.request<T>(axiosConfig, checkLogin);

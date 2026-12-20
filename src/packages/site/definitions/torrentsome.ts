@@ -35,14 +35,17 @@ function parseDetailTime(text: string): number {
 
 export const siteMetadata: ISiteMetadata = {
   version: 1,
+  lang: "ko-KR",
   id: "torrentsome",
   name: "Torrentsome",
   description: "Torrentsome（토렌트썸）是韩国公共 BT 索引站，收录韩国影视、综艺、音乐、动画等资源",
   tags: ["综合"],
 
   type: "public",
-  urls: ["https://torrentsome273.com/"],
+  urls: ["https://torrentsome276.com/"],
   legacyUrls: [
+    "https://torrentsome274.com/",
+    "https://torrentsome275.com/",
     "https://torrentsome252.com/",
     "https://torrentsome253.com/",
     "https://torrentsome254.com/",

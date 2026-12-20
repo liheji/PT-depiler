@@ -58,14 +58,14 @@ const userLevelRequirements: ILevelRequirement[] = [
     nameAka: ["领衔主演", "领衔主演(Elite User)"],
     interval: "P10W",
     downloaded: "500GB",
-    ratio: 2.0,
+    ratio: 2,
     privilege: "享有龙套的所有权限，可以在候选区投票，可以在论坛建议区发帖，可以上传字幕，可以删除自己上传的字幕。",
   },
   {
     id: 5,
     name: "Crazy User",
     nameAka: ["成名大腕", "成名大腕(Crazy User)"],
-    interval: "P15W",
+    interval: "P20W",
     downloaded: "1TB",
     ratio: 2.5,
     privilege:
@@ -75,36 +75,36 @@ const userLevelRequirements: ILevelRequirement[] = [
     id: 6,
     name: "Insane User",
     nameAka: ["金牌经纪", "金牌经纪(Insane User)"],
-    interval: "P20W",
+    interval: "P30W",
     downloaded: "1.5TB",
-    ratio: 3.0,
+    ratio: 3,
     privilege: "享有大腕的所有权限，并可以直接发布种子，无需候选。",
   },
   {
     id: 7,
     name: "Veteran User",
     nameAka: ["最佳导演", "最佳导演(Veteran User)"],
-    interval: "P25W",
+    interval: "P40W",
     downloaded: "2TB",
-    ratio: 4.0,
+    ratio: 4,
     privilege: "享有经纪人的所有权限，可以在个人资料内隐藏个人信息，可以匿名做种。",
   },
   {
     id: 8,
     name: "Extreme User",
     nameAka: ["大制作人", "大制作人(Extreme User)"],
-    interval: "P30W",
+    interval: "P50W",
     downloaded: "3TB",
-    ratio: 5.0,
+    ratio: 5,
     privilege: "享有导演的所有权限，可以发送邀请，可以查看其它会员种子历史，可以更新IMDb信息。",
   },
   {
     id: 9,
     name: "Ultimate User",
     nameAka: ["国际巨星", "国际巨星(Ultimate User)"],
-    interval: "P40W",
+    interval: "P60W",
     downloaded: "4TB",
-    ratio: 6.0,
+    ratio: 6,
     privilege:
       "享有制片人的所有权限，首次升级该级别可自动获得2枚邀请名额。账号挂起永久保留，未挂起的情况下可以保留50周。取消一个月只能发送一个邀请的限制。",
   },
@@ -112,9 +112,9 @@ const userLevelRequirements: ILevelRequirement[] = [
     id: 10,
     name: "Nexus Master",
     nameAka: ["影业帝国", "影业帝国(Nexus Master)"],
-    interval: "P50W",
+    interval: "P120W",
     downloaded: "5TB",
-    ratio: 8.0,
+    ratio: 8,
     isKept: true,
     privilege: "享有国际巨星的所有权限，首次升级该级别可自动获得3枚邀请名额，账号永久保存(无需挂起)。",
   },
@@ -124,10 +124,12 @@ export const siteMetadata: ISiteMetadata = {
   ...SchemaMetadata,
 
   version: 1,
+  lang: "zh-CN",
+
   id: "hdchina",
 
   name: "HDChina",
-  aka: ["HDWinG", "HDW", "瓷器"],
+  aka: ["HDWinG", "HDW", "瓷器", "HDC"],
   description: "高清影音人士分享乐园",
   tags: ["影视", "音乐", "纪录片", "综合"],
   timezoneOffset: "+0800",
@@ -349,15 +351,19 @@ export const siteMetadata: ISiteMetadata = {
         filters: [{ name: "parseNumber" }],
       },
       time: {
+        // 本站使用 table.torrent_list，NexusPHP 无法从标准 table.torrents 的表头推断时间列；
+        // 必须显式指定 selector，否则字段提取器不会执行下面的 elementProcess 和 filters。
+        selector: "td.t_time",
         // 站点设置「时间显示类型」为「已去时间」时，列表时间渲染为
         // <td class="t_time"><span title="2026-11-07 22:54:11">21时18分</span></td>；
         // 「发生时间」时为 <td class="t_time">2026-11-07 22:54:11</td>。
-        // 有 span[title] 时直接取 title 值（绝对时间），没有则取单元格文本；两种形态都走 parseTime。
-        // （不能写成 selector + attr:"title"：attr 对命中的 td.t_time 生效，「发生时间」下无
-        // title 会取到空串，绝对时间反而丢失。）
+        // 有非空 span[title] 时直接取 title 值（完整时间），否则取单元格文本；两种形态都走 parseTime。
+        // 不能只写 selector: "td.t_time" + attr: "title"：title 位于子元素 span 上，
+        // 而非 td 上；「发生时间」模式下也没有该属性，因此需要在 elementProcess 中兼容处理。
+        // textContent 不依赖页面渲染，适用于后台请求解析出的离线 DOM。
         elementProcess: (element: HTMLElement) => {
           const span = element.querySelector("span[title]");
-          return span?.getAttribute("title") ?? element.innerText;
+          return span?.getAttribute("title") || element.textContent || "";
         },
         filters: [{ name: "parseTime", args: ["yyyy-MM-dd HH:mm:ss"] }],
       },
@@ -406,9 +412,9 @@ export const siteMetadata: ISiteMetadata = {
   ],
 
   detail: {
-    ...(SchemaMetadata.detail ?? {}),
+    ...SchemaMetadata.detail,
     selectors: {
-      ...(SchemaMetadata.detail?.selectors ?? {}),
+      ...SchemaMetadata.detail?.selectors,
       title: {
         // 详情页标题为 h2#top，其中可能混入优惠状态占位 span
         selector: ["h2#top"],
@@ -578,7 +584,7 @@ export default class HDChina extends NexusPHP {
     const { data } = await this.request<any>({
       url: detailUrl,
       responseType: "document",
-      ...(this.metadata.detail?.requestConfig ?? {}),
+      ...this.metadata.detail?.requestConfig,
     });
     const signedLink = this.getFieldData(data, linkSelector) as string | undefined;
     if (signedLink) {

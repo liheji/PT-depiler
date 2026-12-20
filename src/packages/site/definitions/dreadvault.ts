@@ -45,6 +45,8 @@ const categoryMap: Record<number, string> = {
   2: "TV",
   3: "eBook",
   4: "SoundTrack",
+  // 2026-11-29 按 Jackett dreadvault-api.yml（8bffaa03）补：站点新增分类 5
+  5: "Audiobook",
 };
 
 /**
@@ -56,6 +58,8 @@ export const siteMetadata: ISiteMetadata = {
   ...SchemaMetadata,
 
   version: 1,
+  lang: "en-US",
+
   id: "dreadvault",
   name: "DreadVault",
   description: "DreadVault 是一个专注恐怖题材的私有 PT 站，资源涵盖恐怖电影、剧集、电子书与原声带",
@@ -248,7 +252,7 @@ export default class DreadVault extends Unit3D {
     // 仅给 API 请求附带 Bearer Token，避免影响用户信息等 HTML 页面的正常抓取
     if ((axiosConfig.url ?? "").includes("/api/")) {
       axiosConfig.headers = {
-        ...(axiosConfig.headers ?? {}),
+        ...axiosConfig.headers,
         Authorization: `Bearer ${this.userConfig.inputSetting?.token ?? ""}`,
         Accept: "application/json",
       };

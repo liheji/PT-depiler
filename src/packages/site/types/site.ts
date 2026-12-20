@@ -1,7 +1,7 @@
 // noinspection ES6PreferShortImport
 
 import type { AxiosRequestConfig } from "axios";
-import { TSiteID, TSiteHost, TSiteUrl, TSiteFullUrl, TPatterns } from "./base.ts";
+import { TSiteID, TSiteUrl, TSiteFullUrl, TPatterns } from "./base.ts";
 import type { ITorrent } from "./torrent";
 import type { ILevelRequirement, IUserInfo } from "./userinfo";
 import type { IElementQuery, ISearchCategories, ISearchConfig, ISearchEntryRequestConfig } from "./search";
@@ -55,6 +55,12 @@ export interface ISiteMetadata {
   version: number;
 
   name: string; // 站点名
+
+  /**
+   * 站点语言（BCP 47 语言标签，如 "zh-CN" / "en-US" / "fr-FR"），效仿 Jackett 定义里的 `language` 字段。
+   * 用于标识站点主要语言（站点界面 / 内容使用的语言）；所有站点定义都应显式声明。
+   */
+  lang: string;
 
   aka?: string[]; // 站点别名
   description?: string | string[]; // 站点说明
